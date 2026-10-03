@@ -56,7 +56,7 @@ public class PatientDAO {
 
     public void insert(Patient p) throws SQLException {
         String sql = "INSERT INTO patients(patient_id,first_name,last_name,date_of_birth,gender,phone,address," +
-                "next_of_kin_name,next_of_kin_phone,registration_date,status) VALUES(?,?,?,?,?,?,?,?,?,?,?)";
+                "next_of_kin_name,next_of_kin_phone,registration_date,status) VALUES(?,?,?,?,?,?,?,?,?,?,?)"; // Num columns updated from 12 to 11 
         try (Connection c=Database.getConnection(); PreparedStatement s=c.prepareStatement(sql)) {
             s.setString(1,p.getPatientId()); s.setString(2,p.getFirstName()); s.setString(3,p.getLastName());
             s.setDate(4,Date.valueOf(p.getDateOfBirth())); s.setString(5,p.getGender());
