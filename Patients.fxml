@@ -76,30 +76,46 @@
 
             <VBox fx:id="profileBox" managed="false" visible="false" prefWidth="390" maxWidth="430" spacing="9" styleClass="card">
                 <Label text="Patient Profile" styleClass="card-title"/>
-                <Label text="Patient ID" styleClass="form-label"/>
-                <TextField fx:id="profilePatientIdField" editable="false"/>
-                <Label text="Registration Date" styleClass="form-label"/><TextField fx:id="profileRegistrationDateField" editable="false"/>
-                <Label text="First Name" styleClass="form-label"/>
-                <TextField fx:id="profileFirstNameField"/>
-                <Label text="Last Name" styleClass="form-label"/>
-                <TextField fx:id="profileLastNameField"/>
-                <HBox spacing="10">
-                    <VBox HBox.hgrow="ALWAYS"><Label text="Date of Birth" styleClass="form-label"/><DatePicker fx:id="profileDobPicker" onAction="#recalculateAge"/></VBox>
-                    <VBox prefWidth="90"><Label text="Age" styleClass="form-label"/><TextField fx:id="profileAgeField" editable="false"/></VBox>
-                </HBox>
-                <Label text="Gender" styleClass="form-label"/><ComboBox fx:id="profileGenderBox"/>
-                <Label text="Phone" styleClass="form-label"/><TextField fx:id="profilePhoneField"/>
-                <Label text="Address" styleClass="form-label"/><TextField fx:id="profileAddressField"/>
-                <Label text="Next of Kin (Optional)" styleClass="form-label"/><TextField fx:id="profileNextOfKinField"/>
-                <Label text="Next of Kin Phone (Optional)" styleClass="form-label"/><TextField fx:id="profileNextOfKinPhoneField"/>
-                <Label text="Status" styleClass="form-label"/><ComboBox fx:id="profileStatusBox"/>
-                <HBox spacing="8">
-                    <Button text="Update &amp; Save" onAction="#updatePatient" styleClass="action-button"/>
-                    <Button text="Delete Patient" onAction="#deletePatient" styleClass="danger-button"/>
-                </HBox>
-                <Label fx:id="profileMessage" wrapText="true"/>
-            </VBox>
+            <ScrollPane fitToWidth="true" //Added a scrollpane to scroll on patients profile
+                        hbarPolicy="NEVER"
+                        vbarPolicy="AS_NEEDED"
+                        prefHeight="650"
+                        maxHeight="650">
 
+                <VBox spacing="9">
+
+                      <Label text="Patient ID" styleClass="form-label"/>
+                      <TextField fx:id="profilePatientIdField" editable="false"/>
+                      <Label text="Registration Date" styleClass="form-label"/><TextField fx:id="profileRegistrationDateField" editable="false"/>
+                      <Label text="First Name" styleClass="form-label"/>
+                      <TextField fx:id="profileFirstNameField"/>
+                      <Label text="Last Name" styleClass="form-label"/>
+                      <TextField fx:id="profileLastNameField"/>
+                      <HBox spacing="10">
+                          <VBox HBox.hgrow="ALWAYS">
+                              <Label text="Date of Birth" styleClass="form-label"/>
+                              <DatePicker fx:id="profileDobPicker" onAction="#recalculateAge"/>
+                          </VBox>
+
+                          <VBox prefWidth="90">
+                              <Label text="Age" styleClass="form-label"/>
+                              <TextField fx:id="profileAgeField" editable="false"/>
+                          </VBox>
+                      </HBox>
+                      <Label text="Gender" styleClass="form-label"/><ComboBox fx:id="profileGenderBox"/>
+                      <Label text="Phone" styleClass="form-label"/><TextField fx:id="profilePhoneField"/>
+                      <Label text="Address" styleClass="form-label"/><TextField fx:id="profileAddressField"/>
+                      <Label text="Next of Kin (Optional)" styleClass="form-label"/><TextField fx:id="profileNextOfKinField"/>
+                      <Label text="Next of Kin Phone (Optional)" styleClass="form-label"/><TextField fx:id="profileNextOfKinPhoneField"/>
+                      <Label text="Status" styleClass="form-label"/><ComboBox fx:id="profileStatusBox"/>
+                      <HBox spacing="8">
+                          <Button text="Update &amp; Save" onAction="#updatePatient" styleClass="action-button"/>
+                          <Button text="Delete Patient" onAction="#deletePatient" styleClass="danger-button"/>
+                      </HBox>
+                      <Label fx:id="profileMessage" wrapText="true"/>
+                  </VBox>
+            </ScrollPane>
+            </VBox>
         </HBox>
     </children>
     <padding><Insets right="30" bottom="25"/></padding>
