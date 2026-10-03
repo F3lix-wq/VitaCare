@@ -90,6 +90,7 @@ public class PatientsController {
                     dobPicker.getValue(), genderBox.getValue(), phoneField.getText().trim(), addressField.getText().trim(),
                     nextOfKinField.getText().trim(), nextOfKinPhoneField.getText().trim(),
                     registrationDatePicker.getValue() == null ? LocalDate.now() : registrationDatePicker.getValue(), "Active");
+            dao.insert (p); // caller works without throwing exception error
             formMessage.setText("Patient saved successfully: " + patientId);
             clearForm(); refresh();
         } catch(Exception e) {
