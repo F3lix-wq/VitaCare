@@ -132,22 +132,45 @@ public class Controller {
         }
     }
 
-    public  void loginOnAction() {
-        /*javafx.stage.Stage stage = (javafx.stage.Stage) loginButton.getScene().getWindow();
-        //stage.close();*/
-
+    private void openDashboard(String username) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Dashboard/Dashboard.fxml"));
+            // Load the FXML
+            URL dashboardUrl = getClass().getResource("/com/example/vitacare_login/Dashboard.fxml");
+            if (dashboardUrl == null) {
+                throw new IllegalStateException("Dashboard.fxml was not found in the application resources.");
+            }
+
+            FXMLLoader loader = new FXMLLoader(dashboardUrl);
             Parent root = loader.load();
+
+            // Get controller and pass username
+            DashboardController controller = loader.getController();
+            if (controller == null) {
+                throw new IllegalStateException("DashboardController could not be created.");
+            }
+            controller.setLoggedInUser(username);
 
             Stage stage = (Stage) loginButton.getScene().getWindow();
 
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
+            // Set up the new scene
+            Scene dashboardScene = new Scene(root, 1200, 760);
+            stage.setScene(dashboardScene);
+            stage.setMaximized(true);
+            stage.setTitle("VitaCare - Dashboard");
+            stage.setMinWidth(1100);
+            stage.setMinHeight(700);
+            stage.setWidth(1200);
+            stage.setHeight(760);
+            stage.centerOnScreen();
             stage.show();
+
+            // Start session manager
+            com.example.vitacare_login.SessionManager.start(stage);
 
         } catch (Exception e) {
             e.printStackTrace();
+            LoginMessageLabel.setText("Unable to open dashboard.");
+            LoginMessageLabel.setStyle("-fx-text-fill: red;");
         }
     }
 }
