@@ -37,7 +37,7 @@ public class Controller {
     private boolean validateLogin(String username, String password) {
         String url = "jdbc:mysql://localhost:3306/vitacare_login";
         String dbUser = "root";          // your MySQL username
-        String dbPassword = "MySQL@42699";  // your MySQL password
+        String dbPassword = *************;  // your MySQL password
 
         String query = "SELECT * FROM users WHERE BINARY username = ? AND BINARY password = ?";
 
