@@ -11,6 +11,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+importcom.example.vitacare_login.DashBoardController;
 
 import java.util.Objects;
 import java.sql.*;
@@ -37,7 +38,7 @@ public class Controller {
     private boolean validateLogin(String username, String password) {
         String url = "jdbc:mysql://localhost:3306/vitacare_login";
         String dbUser = "root";          // your MySQL username
-        String dbPassword = *************;  // your MySQL password
+        String dbPassword = $$$$$$$$$$$$;  // your MySQL password
 
         String query = "SELECT * FROM users WHERE BINARY username = ? AND BINARY password = ?";
 
