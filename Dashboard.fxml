@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.vitacare_login.DashboardController"
+            stylesheets="@vitacare.css" styleClass="app-root">
+    <left>
+        <VBox prefWidth="235" styleClass="sidebar">
+            <padding><Insets top="28" right="16" bottom="20" left="16"/></padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <VBox>
+                        <Label text="VitaCare" styleClass="brand"/>
+                        <Label text="Patient Information" styleClass="brand-subtitle"/>
+                    </VBox>
+                </HBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="dashboardButton" onAction="#showDashboard" text="Dashboard"
+                        styleClass="nav-button" maxWidth="Infinity">
+                </Button>
+                <Button fx:id="patientsButton" onAction="#showPatients" text="Patients"
+                        styleClass="nav-button" maxWidth="Infinity">
+                </Button>
+                <Button fx:id="visitsButton" onAction="#showVisits" text="Visits"
+                        styleClass="nav-button" maxWidth="Infinity">
+                </Button>
+                <Button fx:id="historyButton" onAction="#showMedicalHistory" text="Medical History"
+                        styleClass="nav-button" maxWidth="Infinity">
+                </Button>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Separator/>
+                <Button onAction="#logout" text="Logout" styleClass="nav-button logout-button" maxWidth="Infinity">
+                </Button>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+</BorderPane>
