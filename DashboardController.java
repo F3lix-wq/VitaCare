@@ -77,5 +77,6 @@ public class DashboardController {
         }
     }
 
-    
+    @FXML
+    public void logout(){SessionManager.manuallogout();}
 }
