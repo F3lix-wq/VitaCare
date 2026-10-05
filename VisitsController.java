@@ -6,6 +6,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import java.sql.*;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import javafx.scene.control.DateCell;
+
+
 public class VisitsController {
     @FXML private TextField patientIdField, visitTimeField, reasonField;
     @FXML private DatePicker visitDatePicker;
@@ -19,6 +26,18 @@ public class VisitsController {
         timeColumn.setCellValueFactory(c->new SimpleStringProperty(c.getValue().time));
         reasonColumn.setCellValueFactory(c->new SimpleStringProperty(c.getValue().reason));
         visitDatePicker.setValue(java.time.LocalDate.now());
+
+        visitDatePicker.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+
+                if (date.isBefore(LocalDate.now())) {
+                    setDisable(true);
+                    setStyle("-fx-background-color: #eeeeee;");
+                }
+            }
+        });
         loadRecent();
     }
 
@@ -33,9 +52,39 @@ public class VisitsController {
 
     @FXML public void saveVisit() {
         String patientId = patientIdField.getText().trim();
-        if(patientId.isEmpty() || visitDatePicker.getValue()==null){
-            messageLabel.setText("Patient ID and visit date are required."); return;
+        LocalDate visitDate = visitDatePicker.getValue();
+        String visitTimeText = visitTimeField.getText().trim();
+        
+        if(patientId.isEmpty() || visitDatePicker.getValue()==null || visitTimeText.isEmpty()){
+            messageLabel.setText("Patient ID and visit date and visit time are required."); 
+            return;
         }
+
+        // Check if the date is in the past
+        if (visitDate.isBefore(LocalDate.now())) {
+            messageLabel.setText("You cannot book a visit for a past date.");
+            return;
+        }
+
+        // Convert the entered time into a LocalTime
+        LocalTime visitTime;
+
+        try {
+            visitTime = LocalTime.parse(visitTimeText,
+                    DateTimeFormatter.ofPattern("HH:mm"));
+        } catch (DateTimeParseException e) {
+            messageLabel.setText("Please enter the time in HH:mm format, e.g. 14:30.");
+            return;
+        }
+
+        // If the visit is today, make sure the time is not in the past
+        if (visitDate.equals(LocalDate.now()) &&
+                !visitTime.isAfter(LocalTime.now())) {
+
+            messageLabel.setText("You cannot book a visit for a past time.");
+            return;
+        }
+
         try {
             if (!Database.patientExists(patientId)) {
                 messageLabel.setText("This patient does not exist. Register the patient before adding a visit.");
@@ -44,13 +93,19 @@ public class VisitsController {
             String sql="INSERT INTO visits(patient_id,visit_date,visit_time,reason) VALUES(?,?,?,?)";
             try(Connection c=Database.getConnection(); PreparedStatement s=c.prepareStatement(sql)){
                 s.setString(1,patientId);
-                s.setDate(2,Date.valueOf(visitDatePicker.getValue()));
-                s.setString(3,visitTimeField.getText().trim());
+                s.setDate(2,Date.valueOf(visitDate));
+                s.setString(3,visitTimeText);
                 s.setString(4,reasonField.getText().trim());
+                
                 s.executeUpdate();
             }
             messageLabel.setText("Visit recorded successfully.");
-            visitDatePicker.setValue(java.time.LocalDate.now()); visitTimeField.clear(); reasonField.clear();
+
+            visitDatePicker.setValue(LocalDate.now());
+            visitDatePicker.setValue(java.time.LocalDate.now());
+            visitTimeField.clear(); 
+            reasonField.clear();
+            
             loadRecent();
         }catch(Exception e){messageLabel.setText("Could not save visit. Please check the database.");e.printStackTrace();}
     }
