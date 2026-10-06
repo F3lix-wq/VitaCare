@@ -35,9 +35,10 @@ public class DashboardHomeController {
 
     public void setUser(String user) {
         this.user = user;
+        String role = getRole();
         welcomeLabel.setText(user == null || user.trim().isEmpty()
                 ? "Welcome back."
-                : "Welcome back, " + user + ".");
+                : "Welcome back, " + role +" " + user + ".");
     }
 
 
