@@ -34,7 +34,7 @@ public class VisitsController {
 
                 if (date.isBefore(LocalDate.now())) {
                     setDisable(true);
-                    setStyle("-fx-background-color: #eeeeee;");
+                    setStyle("-fx-background-color: #eeeeee;"); //past days are faded out
                 }
             }
         });
@@ -54,9 +54,10 @@ public class VisitsController {
         String patientId = patientIdField.getText().trim();
         LocalDate visitDate = visitDatePicker.getValue();
         String visitTimeText = visitTimeField.getText().trim();
-        
-        if(patientId.isEmpty() || visitDatePicker.getValue()==null || visitTimeText.isEmpty()){
-            messageLabel.setText("Patient ID and visit date and visit time are required."); 
+        String reasonText = reasonField.getText().trim();
+
+        if(patientId.isEmpty() || visitDatePicker.getValue()==null || visitTimeText.isEmpty() || reasonText.isEmpty()){
+            messageLabel.setText("Patient ID, visit date, visit time and reason are required.");
             return;
         }
 
@@ -96,16 +97,16 @@ public class VisitsController {
                 s.setDate(2,Date.valueOf(visitDate));
                 s.setString(3,visitTimeText);
                 s.setString(4,reasonField.getText().trim());
-                
+
                 s.executeUpdate();
             }
             messageLabel.setText("Visit recorded successfully.");
 
             visitDatePicker.setValue(LocalDate.now());
             visitDatePicker.setValue(java.time.LocalDate.now());
-            visitTimeField.clear(); 
+            visitTimeField.clear();
             reasonField.clear();
-            
+
             loadRecent();
         }catch(Exception e){messageLabel.setText("Could not save visit. Please check the database.");e.printStackTrace();}
     }
