@@ -28,7 +28,7 @@ public class PatientsController {
 
     @FXML public void initialize() {
         genderBox.setItems(FXCollections.observableArrayList("Male","Female"));
-        profileGenderBox.setItems(FXCollections.observableArrayList("Male","Female","Rather not say"));
+        profileGenderBox.setItems(FXCollections.observableArrayList("Male","Female"));
         profileStatusBox.setItems(FXCollections.observableArrayList("Active","Inactive"));
 
         patientIdColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPatientId()));
@@ -90,7 +90,7 @@ public class PatientsController {
                     dobPicker.getValue(), genderBox.getValue(), phoneField.getText().trim(), addressField.getText().trim(),
                     nextOfKinField.getText().trim(), nextOfKinPhoneField.getText().trim(),
                     registrationDatePicker.getValue() == null ? LocalDate.now() : registrationDatePicker.getValue(), "Active");
-            dao.insert (p); // caller works without throwing exception error
+            dao.insert(p);
             formMessage.setText("Patient saved successfully: " + patientId);
             clearForm(); refresh();
         } catch(Exception e) {
