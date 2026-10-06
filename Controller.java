@@ -39,7 +39,7 @@ public class Controller {
     private String validateLogin(String username, String password) {
         String url = "jdbc:mysql://localhost:3306/vitacare_login";
         String dbUser = "root";          
-        String dbPassword = $$$$$$$$$$$$;  
+        String dbPassword = System.getenv("VITACARE_DB_PASSWORD");  
 
         String query = "SELECT role FROM users WHERE BINARY username = ? AND BINARY password = ? LIMIT 1";
 
