@@ -15,6 +15,14 @@ public final class Database {
 
     public static void ensureSchema() {
         try (Connection c = getConnection(); Statement s = c.createStatement()) {
+
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS users (" +
+                    "id INT AUTO_INCREMENT PRIMARY KEY, " +
+                    "username VARCHAR(50) NOT NULL UNIQUE, " +
+                    "password VARCHAR(255) NOT NULL, " +
+                    "role VARCHAR(30) NOT NULL DEFAULT 'Staff')");
+            addColumnIfMissing(c, "users", "role", "VARCHAR(30) NOT NULL DEFAULT 'Staff'");
+            
             s.executeUpdate("CREATE TABLE IF NOT EXISTS patients (" +
                     "id INT AUTO_INCREMENT PRIMARY KEY, patient_id VARCHAR(30) NOT NULL UNIQUE, " +
                     "first_name VARCHAR(80) NOT NULL, last_name VARCHAR(80) NOT NULL, date_of_birth DATE NOT NULL, " +
