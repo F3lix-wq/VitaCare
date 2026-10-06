@@ -11,10 +11,11 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
-importcom.example.vitacare_login.DashBoardController;
+import com.example.vitacare_login.DashBoardController;
 
 import java.util.Objects;
 import java.sql.*;
+import java.net.URL;
 
 public class Controller {
     @FXML
@@ -35,31 +36,31 @@ public class Controller {
     private int failedAttempts = 0;
     private boolean passwordVisible = false;
 
-    private boolean validateLogin(String username, String password) {
+    private String validateLogin(String username, String password) {
         String url = "jdbc:mysql://localhost:3306/vitacare_login";
-        String dbUser = "root";          // your MySQL username
-        String dbPassword = $$$$$$$$$$$$;  // your MySQL password
+        String dbUser = "root";          
+        String dbPassword = $$$$$$$$$$$$;  
 
-        String query = "SELECT * FROM users WHERE BINARY username = ? AND BINARY password = ?";
+        String query = "SELECT role FROM users WHERE BINARY username = ? AND BINARY password = ? LIMIT 1";
 
         try (Connection conn = DriverManager.getConnection(url, dbUser, dbPassword);
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setString(1, username);
             stmt.setString(2, password);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    String role = rs.getString("role");
+                    return role == null || role.trim().isEmpty() ? "Staff" : role.trim();
+                }
+            }
 
-            ResultSet rs = stmt.executeQuery();
-            return rs.next(); // true if a match is found
-        } catch (SQLException e) {
-            //noinspection CallToPrintStackTrace
+         } catch (SQLException e) {
+            LoginMessageLabel.setText("Database connection error.");
+            LoginMessageLabel.setStyle("-fx-text-fill: red;");
             e.printStackTrace();
-            return false;
         }
-    }
-
-
-    public Controller() {
-
+        return null;
     }
 
     @FXML
@@ -114,26 +115,28 @@ public class Controller {
                 password == null || password.trim().isEmpty()) {
             LoginMessageLabel.setText("Please enter relevant credentials.");
             LoginMessageLabel.setStyle("-fx-text-fill: red;");
-        } else if (validateLogin(username, password)) {
-            LoginMessageLabel.setText("Login successful!");
-            LoginMessageLabel.setStyle("-fx-text-fill: green;");
-            failedAttempts = 0; // reset counter on success
-            // You could call loginOnAction() here if you want to close the stage
-            // loginOnAction();
-        } else {
-            if(failedAttempts >= 3){
-                LoginMessageLabel.setText("Login Assistance required. Consult new admin to login.");
-                LoginMessageLabel.setStyle("-fx-text-fill: red;");
-                failedAttempts = 0;}
+            return;
+            } 
+        String role = validateLogin(username.trim(), password);
 
-            else{
-            LoginMessageLabel.setText("Invalid username or password. " );
-            LoginMessageLabel.setStyle("-fx-text-fill: red;");
-            failedAttempts++;}
-        }
+        if (role != null) {
+            com.example.vitacare_login.Database.ensureSchema();
+            failedAttempts = 0;
+            com.example.vitacare_login.SessionManager.setUser(username.trim(), role);
+            openDashboard(username.trim(), role);
+        } else {
+            if (failedAttempts >= 3) {
+                LoginMessageLabel.setText("Login assistance required. Please contact an administrator.");
+                LoginMessageLabel.setStyle("-fx-text-fill: red;");
+                failedAttempts = 0;
+            } else {
+                LoginMessageLabel.setText("Invalid username or password.");
+                LoginMessageLabel.setStyle("-fx-text-fill: red;");
+                failedAttempts++;
+            }
     }
 
-    private void openDashboard(String username) {
+    private void openDashboard(String username, String role) {
         try {
             // Load the FXML
             URL dashboardUrl = getClass().getResource("/com/example/vitacare_login/Dashboard.fxml");
@@ -149,7 +152,7 @@ public class Controller {
             if (controller == null) {
                 throw new IllegalStateException("DashboardController could not be created.");
             }
-            controller.setLoggedInUser(username);
+            controller.setLoggedInUser(username, role);
 
             Stage stage = (Stage) loginButton.getScene().getWindow();
 
