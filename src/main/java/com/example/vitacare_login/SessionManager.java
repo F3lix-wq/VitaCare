@@ -18,6 +18,7 @@ public final class SessionManager {
     private static String username;
     private static String role;
 
+
     private SessionManager() {}
 
     public static void setUser(String loggedInUsername, String loggedInRole) {
@@ -31,7 +32,8 @@ public final class SessionManager {
 
     public static String getRole() {
         return role;
-    } // New added user defaults to a staff role
+    }
+
 
     public static void start(Stage dashboardStage) {
         stop();
@@ -82,7 +84,7 @@ public final class SessionManager {
                 alert.setTitle("Session Expired"); alert.setHeaderText("Session Timeout"); alert.showAndWait();
             }
         } catch (Exception e) { e.printStackTrace(); }
-        finally { 
+        finally {
             stop();
             username = null;
             role = null;
