@@ -5,7 +5,7 @@ import java.sql.*;
 public final class Database {
     private static final String URL = "jdbc:mysql://localhost:3306/vitacare_login";
     private static final String USER = "root";
-    private static final String PASSWORD = "******************";
+    private static final String PASSWORD = System.getenv("VITACARE_DB_PASSWORD");
 
     private Database() {}
 
