@@ -9,8 +9,9 @@ public class MedicalHistoryController {
     @FXML private TextField patientIdField;
     @FXML private TextArea allergiesArea, conditionsArea, surgeriesArea, treatmentsArea;
     @FXML private Label messageLabel;
+    @FXML private Button saveButton;
 
-     @FXML
+    @FXML
     public void initialize() {
         String role = SessionManager.getRole();
         boolean canEdit = "Doctor".equalsIgnoreCase(role) || "Nurse".equalsIgnoreCase(role);
@@ -64,6 +65,7 @@ public class MedicalHistoryController {
             messageLabel.setText("Only medical practitioners can edit medical history.");
             return;
         }
+
         String patientId=patientIdField.getText().trim();
         if(patientId.isEmpty()){ messageLabel.setText("Enter a Patient ID first."); return; }
         try {
