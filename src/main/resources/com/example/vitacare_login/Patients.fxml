@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.vitacare_login.PatientsController" spacing="14" styleClass="content-area">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Patients" styleClass="page-title"/>
+                <Label text="Search, view, register, update and delete patient records." styleClass="page-subtitle"/>
+            </VBox>
+            <Button text="← Back" onAction="#goBack" styleClass="secondary-button"/>
+            <Button text="+ Add Patient" onAction="#showAddForm" styleClass="action-button"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <TextField fx:id="searchField" promptText="Search as you type by Patient ID, first name or last name..." HBox.hgrow="ALWAYS"/>
+            <Button text="Search" onAction="#search" styleClass="secondary-button"/>
+            <Button text="Refresh" onAction="#refresh" styleClass="secondary-button"/>
+        </HBox>
+
+        <VBox fx:id="formBox" spacing="10" styleClass="card" visible="false" managed="false">
+            <Label text="Register New Patient" styleClass="card-title"/>
+            <GridPane hgap="12" vgap="9">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/>
+                </columnConstraints>
+                <Label text="First Name *" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="firstNameField" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label text="Last Name *" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <TextField fx:id="lastNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Date of Birth *" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="dobPicker" onAction="#recalculateAge" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <Label text="Gender" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <ComboBox fx:id="genderBox" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Phone" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="phoneField" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label text="Address" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <TextField fx:id="addressField" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+                <Label text="Next of Kin (Optional)" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="nextOfKinField" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <Label text="Next of Kin Phone (Optional)" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <TextField fx:id="nextOfKinPhoneField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Label text="Registration Date" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="registrationDatePicker" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+                <Label text="Age" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+                <TextField fx:id="ageField" editable="false" promptText="Auto-calculated" GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+            </GridPane>
+            <HBox spacing="10">
+                <Button text="Save Patient" onAction="#savePatient" styleClass="action-button"/>
+                <Button text="Cancel" onAction="#hideAddForm" styleClass="secondary-button"/>
+                <Label fx:id="formMessage" wrapText="true"/>
+            </HBox>
+        </VBox>
+
+        <HBox spacing="14" VBox.vgrow="ALWAYS">
+            <VBox HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="Patient Records — select a patient to view their profile" styleClass="card-title"/>
+                <TableView fx:id="patientTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="patientIdColumn" text="Patient ID" prefWidth="105"/>
+                        <TableColumn fx:id="firstNameColumn" text="First Name" prefWidth="120"/>
+                        <TableColumn fx:id="lastNameColumn" text="Last Name" prefWidth="120"/>
+                        <TableColumn fx:id="dobColumn" text="DOB" prefWidth="105"/>
+                        <TableColumn fx:id="genderColumn" text="Gender" prefWidth="100"/>
+                        <TableColumn fx:id="phoneColumn" text="Phone" prefWidth="110"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox fx:id="profileBox" managed="false" visible="false" prefWidth="390" maxWidth="430" spacing="9" styleClass="card">
+                <Label text="Patient Profile" styleClass="card-title"/>
+            <ScrollPane fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="AS_NEEDED"
+                        prefHeight="650"
+                        maxHeight="650">
+
+                <VBox spacing="9">
+
+                    <Label text="Patient ID" styleClass="form-label"/>
+                    <TextField fx:id="profilePatientIdField" editable="false"/>
+
+                    <Label text="Registration Date" styleClass="form-label"/>
+                    <TextField fx:id="profileRegistrationDateField" editable="false"/>
+
+                    <Label text="First Name" styleClass="form-label"/>
+                    <TextField fx:id="profileFirstNameField"/>
+
+                    <Label text="Last Name" styleClass="form-label"/>
+                    <TextField fx:id="profileLastNameField"/>
+
+                    <HBox spacing="10">
+
+                        <VBox HBox.hgrow="ALWAYS">
+                            <Label text="Date of Birth" styleClass="form-label"/>
+                            <DatePicker fx:id="profileDobPicker" onAction="#recalculateAge"/>
+                        </VBox>
+
+                        <VBox prefWidth="90">
+                            <Label text="Age" styleClass="form-label"/>
+                            <TextField fx:id="profileAgeField" editable="false"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <Label text="Gender" styleClass="form-label"/>
+                    <ComboBox fx:id="profileGenderBox"/>
+
+                    <Label text="Phone" styleClass="form-label"/>
+                    <TextField fx:id="profilePhoneField"/>
+
+                    <Label text="Address" styleClass="form-label"/>
+                    <TextField fx:id="profileAddressField"/>
+
+                    <Label text="Next of Kin (Optional)" styleClass="form-label"/>
+                    <TextField fx:id="profileNextOfKinField"/>
+
+                    <Label text="Next of Kin Phone (Optional)" styleClass="form-label"/>
+                    <TextField fx:id="profileNextOfKinPhoneField"/>
+
+                    <Label text="Status" styleClass="form-label"/>
+                    <ComboBox fx:id="profileStatusBox"/>
+
+                    <HBox spacing="8">
+
+                        <Button text="Update &amp; Save"
+                                onAction="#updatePatient"
+                                styleClass="action-button"/>
+
+                        <Button text="Delete Patient"
+                                onAction="#deletePatient"
+                                styleClass="danger-button"/>
+
+                    </HBox>
+
+                    <Label fx:id="profileMessage" wrapText="true"/>
+
+                </VBox>
+
+            </ScrollPane>
+            </VBox>
+
+        </HBox>
+    </children>
+    <padding><Insets right="30" bottom="25"/></padding>
+
+</VBox>
+
