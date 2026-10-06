@@ -6,7 +6,8 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-//Removed unused imports
+import javafx.stage.Stage;
+import javafx.scene.Scene;
 
 public class DashboardController {
     @FXML private StackPane contentArea;
@@ -23,6 +24,10 @@ public class DashboardController {
     }
 
     public void setLoggedInUser(String username) {
+        setLoggedInUser(username, SessionManager.getRole());
+    }
+
+    public void setLoggedInUser(String username, String role) {
         this.loggedInUser = username;
         if (contentArea != null) {
             showDashboard();
@@ -78,5 +83,7 @@ public class DashboardController {
     }
 
     @FXML
-    public void logout(){SessionManager.manuallogout();}
+    public void logout() {
+        SessionManager.manualLogout();
+    }
 }

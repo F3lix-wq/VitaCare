@@ -12,6 +12,8 @@ import javafx.beans.value.ChangeListener;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import static com.example.vitacare_login.SessionManager.getRole;
+
 public class DashboardHomeController {
     @FXML private Label welcomeLabel;
     @FXML private Label totalPatientsLabel;

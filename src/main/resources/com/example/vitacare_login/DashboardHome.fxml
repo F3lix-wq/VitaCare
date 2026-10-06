@@ -42,7 +42,7 @@
                     <Label text="System Overview" styleClass="card-title"/>
                     <Label text="Use the navigation menu to manage patients, visits, and medical history." styleClass="page-subtitle"/>
                     <Label text="Patient profiles can be selected, viewed, edited and saved from the Patients section. New visits and medical history records require an existing patient." wrapText="true"/>
-                    <Label text="For security, the system automatically logs the user out after 30 minutes without activity." wrapText="true" styleClass="page-subtitle"/>
+                    <Label text="For security, the system automatically logs the user out after 30 minutes of inactivity." wrapText="true" styleClass="page-subtitle"/>
                 </VBox>
             </children>
             <padding><Insets bottom="25"/></padding>
