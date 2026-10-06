@@ -10,6 +10,21 @@ public class MedicalHistoryController {
     @FXML private TextArea allergiesArea, conditionsArea, surgeriesArea, treatmentsArea;
     @FXML private Label messageLabel;
 
+     @FXML
+    public void initialize() {
+        String role = SessionManager.getRole();
+        boolean canEdit = "Doctor".equalsIgnoreCase(role) || "Nurse".equalsIgnoreCase(role);
+
+        allergiesArea.setEditable(canEdit);
+        conditionsArea.setEditable(canEdit);
+        surgeriesArea.setEditable(canEdit);
+        treatmentsArea.setEditable(canEdit);
+
+        if (saveButton != null) {
+            saveButton.setDisable(!canEdit);
+        }
+    }
+
     @FXML public void goBack(){
         try {
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/com/example/vitacare_login/DashboardHome.fxml"));
@@ -44,6 +59,11 @@ public class MedicalHistoryController {
     }
 
     @FXML public void saveHistory() {
+        String role = SessionManager.getRole();
+        if (!"Doctor".equalsIgnoreCase(role) && !"Nurse".equalsIgnoreCase(role)) {
+            messageLabel.setText("Only medical practitioners can edit medical history.");
+            return;
+        }
         String patientId=patientIdField.getText().trim();
         if(patientId.isEmpty()){ messageLabel.setText("Enter a Patient ID first."); return; }
         try {
