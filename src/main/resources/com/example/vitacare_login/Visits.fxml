@@ -25,7 +25,10 @@
                 <Label text="Reason" styleClass="form-label" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
                 <TextField fx:id="reasonField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
             </GridPane>
-            <HBox spacing="10"><Button text="Save Visit" onAction="#saveVisit" styleClass="action-button"/><Label fx:id="messageLabel" wrapText="true"/></HBox>
+            <HBox spacing="10">
+                <Button text="Save Visit" onAction="#saveVisit" styleClass="action-button"/>
+                <Button text="Delete Visit" onAction="#deleteVisit" styleClass="secondary-button"/>
+                <Label fx:id="messageLabel" wrapText="true"/></HBox>
         </VBox>
         <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
             <Label text="Recent Visits" styleClass="card-title"/>
