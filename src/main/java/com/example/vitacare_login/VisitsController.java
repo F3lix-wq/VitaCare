@@ -113,16 +113,60 @@ public class VisitsController {
 
     private void loadRecent(){
         try{
-            String sql="SELECT patient_id,visit_date,visit_time,reason FROM visits ORDER BY visit_date DESC, id DESC LIMIT 20";
+            String sql="SELECT id, patient_id,visit_date,visit_time,reason FROM visits ORDER BY visit_date DESC, id DESC LIMIT 20";
             javafx.collections.ObservableList<VisitRow> rows=FXCollections.observableArrayList();
             try(Connection c=Database.getConnection();PreparedStatement s=c.prepareStatement(sql);ResultSet r=s.executeQuery()){
-                while(r.next()) rows.add(new VisitRow(r.getString(1),String.valueOf(r.getDate(2)),r.getString(3),r.getString(4)));
+                while(r.next()) rows.add(new VisitRow(r.getInt(1),r.getString(2),String.valueOf(r.getDate(3)),r.getString(4),r.getString(5)));
             }
             visitTable.setItems(rows);
         }catch(Exception e){e.printStackTrace();}
     }
     private static class VisitRow {
+        final int id;
         final String patient, date, time, reason;
-        VisitRow(String patient, String date, String time, String reason) { this.patient=patient; this.date=date; this.time=time; this.reason=reason; }
+        VisitRow(int id, String patient, String date, String time, String reason) { this.id = id; this.patient=patient; this.date=date; this.time=time; this.reason=reason; }
     }
+    @FXML
+    public void deleteVisit() {
+
+        VisitRow selected = visitTable.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+            messageLabel.setText("Please select a visit to delete.");
+            return;
+        }
+
+        Alert confirm = new Alert(
+                Alert.AlertType.CONFIRMATION,
+                "Are you sure you want to delete this visit?",
+                ButtonType.YES,
+                ButtonType.NO
+        );
+
+        confirm.setTitle("Delete Visit");
+        confirm.setHeaderText("Confirm Visit Deletion");
+
+        if (confirm.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
+            return;
+        }
+
+        try {
+            String sql = "DELETE FROM visits WHERE id = ?";
+
+            try (Connection c = Database.getConnection();
+                 PreparedStatement s = c.prepareStatement(sql)) {
+
+                s.setInt(1, selected.id);
+                s.executeUpdate();
+            }
+
+            messageLabel.setText("Visit deleted successfully.");
+            loadRecent();
+
+        } catch (Exception e) {
+            messageLabel.setText("Could not delete visit.");
+            e.printStackTrace();
+        }
+    }
+
 }
