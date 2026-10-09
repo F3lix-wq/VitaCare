@@ -11,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.Parent;
 
 
 import java.time.LocalDate;
@@ -77,14 +78,14 @@ public class PatientsController {
             return;
         }
 
-        // If nothing is open, go to Dashboard
-        try{
+        // Takes back to main dash
+        try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/vitacare_login/Dashboard.fxml"));
-            Scene scene = new Scene(loader.load());
-            Stage stage = (Stage)patientTable.getScene().getWindow();
-            stage.setScene(scene);
-            stage.show();
-        }catch(Exception e){
+            Parent root = loader.load();
+            DashboardController dashboard = loader.getController();
+            dashboard.setLoggedInUser(SessionManager.getUsername(), SessionManager.getRole());
+            patientTable.getScene().setRoot(root);
+        } catch (Exception e) {
             e.printStackTrace();
         }
 
