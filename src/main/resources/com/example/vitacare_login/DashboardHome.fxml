@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.vitacare_login.DashboardHomeController"
+            fitToWidth="true" fitToHeight="true" styleClass="content-area">
+    <content>
+        <VBox spacing="20" fillWidth="true">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20">
+                    <VBox HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="Dashboard" styleClass="page-title"/>
+                        <Label fx:id="welcomeLabel" text="Welcome back." styleClass="page-subtitle"/>
+                    </VBox>
+                    <VBox alignment="CENTER_RIGHT" spacing="2" styleClass="card" prefWidth="245">
+                        <Label text="CURRENT DATE" styleClass="card-title"/>
+                        <Label fx:id="currentDateLabel" text="—" styleClass="date-label"/>
+                        <Label text="CURRENT TIME" styleClass="card-title"/>
+                        <Label fx:id="currentTimeLabel" text="—" styleClass="time-label"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="16">
+                    <VBox HBox.hgrow="ALWAYS" styleClass="card"><Label text="TOTAL PATIENTS" styleClass="card-title"/><Label fx:id="totalPatientsLabel" text="0" styleClass="card-number"/></VBox>
+                    <VBox HBox.hgrow="ALWAYS" styleClass="card"><Label text="ACTIVE PATIENTS" styleClass="card-title"/><Label fx:id="activePatientsLabel" text="0" styleClass="card-number"/></VBox>
+                    <VBox HBox.hgrow="ALWAYS" styleClass="card"><Label text="INACTIVE PATIENTS" styleClass="card-title"/><Label fx:id="inactivePatientsLabel" text="0" styleClass="card-number"/></VBox>
+                </HBox>
+
+                <VBox spacing="12">
+                    <Label text="Quick Actions" styleClass="page-title"/>
+                    <HBox spacing="12">
+                        <Button text="+  Add New Patient" onAction="#addPatient" styleClass="action-button"/>
+                        <Button text="⌕  Search Patients" onAction="#searchPatients" styleClass="secondary-button"/>
+                        <Button text="+  Add Visit" onAction="#addVisit" styleClass="secondary-button"/>
+                        <Button text="View Recent Visits" onAction="#recentVisits" styleClass="secondary-button"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12" styleClass="card">
+                    <Label text="System Overview" styleClass="card-title"/>
+                    <Label text="Use the navigation menu to manage patients, visits, and medical history." styleClass="page-subtitle"/>
+                    <Label text="Patient profiles can be selected, viewed, edited and saved from the Patients section. New visits and medical history records require an existing patient." wrapText="true"/>
+                    <Label text="For security, the system automatically logs the user out after 30 minutes of inactivity." wrapText="true" styleClass="page-subtitle"/>
+                </VBox>
+            </children>
+            <padding><Insets bottom="25"/></padding>
+        </VBox>
+    </content>
+</ScrollPane>
