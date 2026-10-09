@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.vitacare_login.VisitsController" spacing="16" styleClass="content-area">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS"><Label text="Visits" styleClass="page-title"/>
+                <Label text="Add and record visit/appointment information and view recent visits." styleClass="page-subtitle"/></VBox>
+            <Button text="← Back" onAction="#goBack" styleClass="secondary-button"/>
+        </HBox>
+        <VBox spacing="10" styleClass="card">
+            <Label text="Add and Record Visit/Appointment" styleClass="card-title"/>
+            <Label text="A patient must already exist before a visit can be recorded." styleClass="page-subtitle"/>
+            <GridPane hgap="12" vgap="10">
+                <columnConstraints><ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/></columnConstraints>
+                <Label text="Patient ID *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="patientIdField" promptText="e.g. Pat-12345" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label text="Visit Date *" styleClass="form-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <DatePicker fx:id="visitDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Visit Time" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="visitTimeField" promptText="e.g. 10:30" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <Label text="Reason" styleClass="form-label" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                <TextField fx:id="reasonField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox spacing="10">
+                <Button text="Save Visit" onAction="#saveVisit" styleClass="action-button"/>
+                <Button text="Delete Visit" onAction="#deleteVisit" styleClass="secondary-button"/>
+                <Label fx:id="messageLabel" wrapText="true"/></HBox>
+        </VBox>
+        <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+            <Label text="Recent Visits" styleClass="card-title"/>
+            <TableView fx:id="visitTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="patientColumn" text="Patient ID" prefWidth="160"/>
+                    <TableColumn fx:id="dateColumn" text="Date" prefWidth="150"/>
+                    <TableColumn fx:id="timeColumn" text="Time" prefWidth="150"/>
+                    <TableColumn fx:id="reasonColumn" text="Reason" prefWidth="400"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </children>
+    <padding><Insets right="30" bottom="25"/></padding>
+</VBox>
