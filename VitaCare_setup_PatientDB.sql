@@ -35,3 +35,5 @@ CREATE TABLE IF NOT EXISTS medical_history (
     CONSTRAINT fk_history_patient FOREIGN KEY (patient_id)
         REFERENCES patients(patient_id) ON UPDATE CASCADE ON DELETE CASCADE
 );
+
+SELECT * FROM patients;

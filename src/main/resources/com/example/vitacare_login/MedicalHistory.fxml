@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.vitacare_login.MedicalHistoryController" spacing="16" styleClass="content-area">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS"><Label text="Medical History" styleClass="page-title"/>
+                <Label text="View and update allergies, chronic conditions, previous surgeries and ongoing treatment/s." styleClass="page-subtitle"/></VBox>
+            <Button text="← Back" onAction="#goBack" styleClass="secondary-button"/>
+        </HBox>
+        <VBox spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
+            <Label text="Patient Medical History" styleClass="card-title"/>
+            <Label text="A patient must already exist before a medical history record can be created." styleClass="page-subtitle"/>
+            <HBox spacing="10"><TextField fx:id="patientIdField" promptText="Enter Patient ID" HBox.hgrow="ALWAYS"/><Button text="Load History" onAction="#loadHistory" styleClass="secondary-button"/></HBox>
+            <Label text="Allergies" styleClass="form-label"/><TextArea fx:id="allergiesArea" prefRowCount="2" wrapText="true"/>
+            <Label text="Chronic Conditions" styleClass="form-label"/><TextArea fx:id="conditionsArea" prefRowCount="2" wrapText="true"/>
+            <Label text="Previous Surgeries" styleClass="form-label"/><TextArea fx:id="surgeriesArea" prefRowCount="2" wrapText="true"/>
+            <Label text="Any Ongoing Treatment/s" styleClass="form-label"/><TextArea fx:id="treatmentsArea" prefRowCount="2" wrapText="true" promptText="Enter any current/ongoing treatment(s), if applicable..."/>
+            <HBox spacing="10"><Button text="Save Medical History" onAction="#saveHistory" styleClass="action-button"/><Label fx:id="messageLabel" wrapText="true"/></HBox>
+        </VBox>
+    </children>
+    <padding><Insets right="30" bottom="25"/></padding>
+</VBox>

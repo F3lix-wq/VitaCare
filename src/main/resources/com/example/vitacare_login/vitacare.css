@@ -1,0 +1,160 @@
+* {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.app-root {
+    -fx-background-color: #f5f8fc;
+}
+
+.sidebar {
+    -fx-background-color: #eef6fb;
+    -fx-border-color: #d8e4ed;
+    -fx-border-width: 0 1 0 0;
+}
+
+.brand {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #294f75;
+}
+
+.brand-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6c8499;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-text-fill: #36556e;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 14;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #dcecf7;
+}
+
+.nav-button-active {
+    -fx-background-color: #cfe5f4;
+    -fx-text-fill: #214b70;
+}
+
+.logout-button {
+    -fx-text-fill: #9a4a4a;
+}
+
+.content-area {
+    -fx-padding: 30px;
+}
+
+.page-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #294f75;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #71869a;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #e0e8ef;
+    -fx-border-radius: 12;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(45,70,90,0.08), 12, 0, 0, 3);
+}
+
+.card-title {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7f91;
+    -fx-font-weight: bold;
+}
+
+.card-number {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #294f75;
+}
+
+.action-button {
+    -fx-background-color: #5f91b5;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 11 18;
+    -fx-cursor: hand;
+}
+
+.action-button:hover {
+    -fx-background-color: #4d7f9f;
+}
+
+.secondary-button {
+    -fx-background-color: #e7f0f6;
+    -fx-background-radius: 8;
+    -fx-text-fill: #365a74;
+    -fx-font-weight: bold;
+    -fx-padding: 11 18;
+    -fx-cursor: hand;
+}
+
+.text-field, .password-field, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #ccd9e3;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 9;
+}
+
+.form-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #3d586d;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dce5ec;
+    -fx-border-radius: 8;
+}
+
+.table-view .column-header {
+    -fx-background-color: #eaf3f9;
+    -fx-font-weight: bold;
+}
+
+.status-active {
+    -fx-text-fill: #2f7a4f;
+    -fx-font-weight: bold;
+}
+
+.status-inactive {
+    -fx-text-fill: #a05a43;
+    -fx-font-weight: bold;
+}
+
+.danger-button {
+    -fx-background-color: #c96b6b;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-padding: 10 16;
+}
+
+.date-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #294f75;
+}
+
+.time-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #294f75;
+}
