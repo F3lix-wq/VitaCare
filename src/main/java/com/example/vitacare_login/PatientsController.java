@@ -6,8 +6,12 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
 
 import java.time.LocalDate;
 
@@ -61,8 +65,29 @@ public class PatientsController {
     @FXML public void hideAddForm(){ formBox.setManaged(false); formBox.setVisible(false); }
 
     @FXML public void goBack(){
-        hideAddForm(); hideProfile();
-        if (patientTable != null) patientTable.getSelectionModel().clearSelection();
+        // if add form or profile is currently open
+        // close it first
+        if(formBox.isVisible() || profileBox.isVisible()){
+            hideAddForm();
+            hideProfile();
+
+            if (patientTable != null) {
+                patientTable.getSelectionModel().clearSelection();
+            }
+            return;
+        }
+
+        // If nothing is open, go to Dashboard
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/vitacare_login/Dashboard.fxml"));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage)patientTable.getScene().getWindow();
+            stage.setScene(scene);
+            stage.show();
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+
     }
 
     @FXML public void search(){ load(searchField.getText().trim()); }
